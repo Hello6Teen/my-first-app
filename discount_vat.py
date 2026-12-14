@@ -1,9 +1,19 @@
-import streamlit as he
-he.title("🧾 แอปคำนวณส่วนลดและ VAT 7%")
-price = he.number_input("กรอกราคาเต็มของสินค้า (บาท):", min_value=0.0 , value=0.0)
-discount = he.number_input("กรอกส่วนลด (%):", min_value=0.0 , value=0.0)
-he.divider()
-vat = price * 0.07
-net_price = price - vat
-he.write(f"• ภาษีมูลค่าเพิ่ม (VAT 7%): **{vat:.2f}** บาท")
-he.write(f"• ราคาสุทธิ: {net_price:.2f} บาท")
+import streamlit as st
+st.title("🛒แอปพลิเคชั่นคำนวณราคาสินค้าลดราคารวม VAT 7%")
+
+
+price = st.number_input("กรอกราคาสินค้า (บาท):", min_value=0.0 , value=0.0)
+percent = st.number_input("กรอกส่วนลด (เปอร์เซ็น):", min_value=0.0 , value=0.0)
+
+discount = price * (percent/100)
+vat = (price - discount) * 0.07
+net_price = (price - discount) + vat
+
+st.header(f"• ราคาสินค้า: {price:.2f} บาท")
+st.header(f"• เปอร์เซนส่วนลด: {percent:.2f} %")
+st.header(f"• ส่วนลด: {discount:.2f} บาท")
+st.header(f"• ราคาหลังหักส่วนลด: {price - discount:.2f} บาท")
+st.header(f"• ภาษีมูลค่าเพิ่ม (VAT 7%): **{vat:.2f}** บาท")
+st.header(f"• ราคาสุทธิ: {net_price:.2f} บาท")
+st.divider()
+st.write("นาย จารุวิทย์ จีปวน เลขที่ 36 ม.4/5")
