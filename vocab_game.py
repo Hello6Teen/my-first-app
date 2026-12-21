@@ -19,8 +19,8 @@ def show_result_dialog(ans1, ans2):
  sx.ballons()
  score = 0
 
-u_ans1 = strip().lower()
-u_ans2 = strip().lower()
+u_ans1 = ans1.strip().lower()
+u_ans2 = ans2.strip().lower()
 
 if u_ans1 == "eggplant":
   sx.succuess = ("✅ ข้อ 1 : ถูกต้อง")
