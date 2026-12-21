@@ -17,7 +17,7 @@ def reset_game() :
 @sx.dialog("📊 สรุปผลการเล่นเกม")
 def show_result_dialog(ans1, ans2):
  sx.ballons()
-  score = 0
+ score = 0
 
 u_ans1 = strip().lower()
 u_ans2 = strip().lower()
